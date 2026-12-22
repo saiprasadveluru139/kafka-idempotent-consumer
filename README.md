@@ -106,6 +106,23 @@ Deleting a claim early lets an old replay walk in as a first delivery.
 
 ### Running as a service
 
+The packaged jar is a self-contained executable whose main class is the consumer service, so the Zero Lost Events demo stack (and any plain `java -jar` launch) starts the service directly:
+
+```bash
+mvn package
+KIC_BOOTSTRAP_SERVERS=localhost:9092 \
+KIC_JDBC_URL=jdbc:postgresql://localhost:5432/event_store \
+KIC_JDBC_USERNAME=... KIC_JDBC_PASSWORD=... \
+java -jar target/kafka-idempotent-consumer-0.1.2.jar
+```
+
+The PostgreSQL JDBC driver ships inside the jar as a runtime dependency (H2 is on the classpath too, for local runs). The no-Kafka example is not the jar's entrypoint any more; run it in classpath form against the same jar:
+
+```bash
+java -cp target/kafka-idempotent-consumer-0.1.2.jar \
+  io.kafka.idempotentconsumer.example.NoKafkaExampleApplication
+```
+
 `ConsumerApplicationMain` runs one profile's consumer and is configured entirely by environment variables (prefix `KIC_`): `KIC_BOOTSTRAP_SERVERS`, `KIC_JDBC_URL`, `KIC_JDBC_USERNAME`, `KIC_JDBC_PASSWORD`, plus optional `KIC_PROFILE_NAME`, `KIC_LOCAL_CLUSTER_ALIAS`, `KIC_REMOTE_CLUSTER_ALIAS`, `KIC_GROUP_ID`, `KIC_CONSUMER_ID`, `KIC_CLAIM_TABLE`, `KIC_TABLE_MODE`, `KIC_KEY_STRATEGY`, `KIC_RETENTION_DAYS`, and `KIC_STREAMS` (comma-separated). An umbrella deployment runs profile A and profile B as two services.
 
 ## Trade-offs, honestly

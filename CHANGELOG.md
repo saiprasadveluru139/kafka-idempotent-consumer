@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog, and this project uses semantic versioning.
 
+## [0.1.2] - 2026-12-22
+
+### Added
+
+- PostgreSQL JDBC driver as a runtime dependency. Previously only the H2 driver shipped, so the service main's `KIC_JDBC_URL` pointing at PostgreSQL failed with "no suitable driver"; the driver now travels with the packaged jar and registers with DriverManager automatically.
+- GitHub Actions test workflow (JDK 21, with a retry for transient Maven Central rate limits).
+
+### Changed
+
+- The packaged jar is now a self-contained executable (Maven Shade) whose main class is `ConsumerApplicationMain`, so `java -jar` starts the consumer service — the entrypoint the Zero Lost Events demo stack's `java -jar` launcher uses. In 0.1.0 the jar's Main-Class was the no-Kafka example and the jar carried none of its dependencies, so the stack could not have started the service from it. The no-Kafka example remains runnable in classpath form against the packaged jar (`java -cp target/kafka-idempotent-consumer-0.1.2.jar io.kafka.idempotentconsumer.example.NoKafkaExampleApplication`).
+
 ## [0.1.0] - 2026-12-22
 
 ### Added
