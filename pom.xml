@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.saiprasadveluru139</groupId>
   <artifactId>kafka-idempotent-consumer</artifactId>
-  <version>0.1.2</version>
+  <version>0.1.3</version>
   <name>kafka-idempotent-consumer</name>
   <description>Idempotent Kafka consumer kit: claim each event with a single INSERT in the same transaction as its business effect, commit the offset only after, and consume safely from two clusters with dual profiles.</description>
   <properties>
@@ -32,7 +32,7 @@
          starts the consumer service (ConsumerApplicationMain), the same
          entrypoint the Zero Lost Events demo stack uses. The no-Kafka
          example stays runnable in classpath form against this jar:
-         java -cp target/kafka-idempotent-consumer-0.1.2.jar \
+         java -cp target/kafka-idempotent-consumer-0.1.3.jar \
            io.kafka.idempotentconsumer.example.NoKafkaExampleApplication -->
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId><version>3.5.3</version>
       <executions><execution><phase>package</phase><goals><goal>shade</goal></goals>

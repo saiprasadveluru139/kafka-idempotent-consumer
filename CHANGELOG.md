@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog, and this project uses semantic versioning.
 
+## [0.1.3] - 2026-12-22
+
+### Added
+
+- Reconciliation outcome recording. A new `ReconciliationOutcomeEffectHandler` wraps any effect handler and, on the same connection — so in the same transaction — as the idempotency claim and the effect, writes one row per applied event into the reconciliation inbox table `reconciliation_event_outcomes`: the event ID (the idempotency key), the group key (the record's Kafka key), verdict `APPLIED` (the value kafka-event-reconciliation counts as a successful downstream application), and processing count 1. Previously no stack component wrote those rows, so reconciliation reported every consumed event as missing downstream. A duplicate-skipped delivery never reaches the handler and writes nothing; a genuine re-application after the claim row has been reaped increments the existing row's processing count, which the reconciliation engine reads as duplicated-in-effect. The service main enables the handler by default (`KIC_RECONCILIATION_OUTCOME_ENABLED`, table overridable via `KIC_RECONCILIATION_OUTCOME_TABLE`) and creates the table on startup if missing, using the reconciliation engine's reference DDL. The no-Kafka example keeps the plain counting/logging handler.
+- Tests (6 new, 28 total) proving the outcome row is written exactly once per applied effect, is not written for a duplicate-skipped event, rolls back with the claim transaction when the effect or the outcome insert fails, and increments its count on a post-reaping re-application.
+
 ## [0.1.2] - 2026-12-22
 
 ### Added
